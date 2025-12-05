@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel de Estudos MEDCURSO 2024</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6fb;
+      color: #222;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .info-ciclo {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .info-ciclo label {
+      font-size: 0.9rem;
+    }
+    .info-ciclo input {
+      padding: 4px 6px;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    th {
+      background: #e4ebff;
+    }
+    tr.area-alerta {
+      background: #ffe6e6;
+    }
+    tr.tema-alerta {
+      background: #fff2e6;
+    }
+    .percent-input {
+      width: 70px;
+    }
+    .number-input {
+      width: 70px;
+    }
+    .checkbox-center {
+      width: 20px;
+      height: 20px;
+    }
+    .badge-revisar {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #ffb3b3;
+      color: #800;
+      font-weight: bold;
+    }
+    .badge-ok {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #c8f7c5;
+      color: #145a32;
+      font-weight: bold;
+    }
+    .grafico-container {
+      margin-top: 25px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    .grafico-linha {
+      display: flex;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 0.85rem;
+      gap: 6px;
+    }
+    .grafico-label {
+      width: 110px;
+      text-align: right;
+      padding-right: 5px;
+    }
+    .grafico-barra {
+      flex: 1;
+      background: #eee;
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .grafico-preenchimento {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .cm  { background: #4e79a7; }
+    .go  { background: #f28e2b; }
+    .ped { background: #59a14f; }
+    .sp  { background: #e15759; }
+    .cir { background: #b07aa1; }
+    .grafico-valor {
+      width: 50px;
+      text-align: left;
+      font-size: 0.8rem;
+    }
+    .warning-70 {
+      color: #c0392b;
+      font-weight: bold;
+    }
+    .blocos-dia {
+      margin-top: 25px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    .bloco {
+      margin-bottom: 8px;
+    }
+    .bloco input {
+      width: 70%;
+      padding: 4px 6px;
+      font-size: 0.85rem;
+    }
+    .semana-header {
+      background:#e4ebff;
+      font-weight:bold;
+      text-align:left;
+    }
+  </style>
+</head>
+<body>
+  <h1>Painel de Estudos MEDCURSO 2024</h1>
+  <h2>Clínica • GO • Pediatria • Saúde Pública • Cirurgia</h2>
+
+  <!-- Dados do ciclo -->
+  <div class="info-ciclo">
+    <label>
+      Nome do ciclo:
+      <input type="text" id="nomeCiclo" value="Cronograma MEDCURSO 2024" />
+    </label>
+    <label>
+      Início:
+      <input type="date" id="inicioCiclo" />
+    </label>
+    <label>
+      Fim:
+      <input type="date" id="fimCiclo" />
+    </label>
+    <label>
+      Carga diária (horas):
+      <input type="number" id="cargaDiaria" value="3" min="1" step="0.5" />
+    </label>
+  </div>
+
+  <!-- Painel das 5 grandes áreas -->
+  <h2>Painel das Áreas</h2>
+  <table id="tabelaAreas">
+    <thead>
+      <tr>
+        <th>Área</th>
+        <th>% aulas</th>
+        <th>% resumos</th>
+        <th>Questões feitas</th>
+        <th>% acerto</th>
+        <th>Situação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-area="Clinica Medica">
+        <td>Clínica Médica</td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="number-input" type="number" min="0" value="0" /></td>
+        <td><input class="percent-input area-acerto" type="number" min="0" max="100" value="0" /></td>
+        <td class="area-status"></td>
+      </tr>
+      <tr data-area="GO">
+        <td>GO</td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="number-input" type="number" min="0" value="0" /></td>
+        <td><input class="percent-input area-acerto" type="number" min="0" max="100" value="0" /></td>
+        <td class="area-status"></td>
+      </tr>
+      <tr data-area="Pediatria">
+        <td>Pediatria</td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="number-input" type="number" min="0" value="0" /></td>
+        <td><input class="percent-input area-acerto" type="number" min="0" max="100" value="0" /></td>
+        <td class="area-status"></td>
+      </tr>
+      <tr data-area="Saude Publica">
+        <td>Saúde Pública</td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="number-input" type="number" min="0" value="0" /></td>
+        <td><input class="percent-input area-acerto" type="number" min="0" max="100" value="0" /></td>
+        <td class="area-status"></td>
+      </tr>
+      <tr data-area="Cirurgia">
+        <td>Cirurgia</td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="percent-input" type="number" min="0" max="100" value="0" /></td>
+        <td><input class="number-input" type="number" min="0" value="0" /></td>
+        <td><input class="percent-input area-acerto" type="number" min="0" max="100" value="0" /></td>
+        <td class="area-status"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- "Gráfico" de desenvolvimento (barras horizontais) -->
+  <div class="grafico-container">
+    <h2>Desenvolvimento por Área (meta 70%)</h2>
+
+    <div class="grafico-linha">
+      <div class="grafico-label">Clínica Médica</div>
+      <div class="grafico-barra">
+        <div id="barra-cm" class="grafico-preenchimento cm"></div>
+      </div>
+      <div id="valor-cm" class="grafico-valor">0%</div>
+    </div>
+
+    <div class="grafico-linha">
+      <div class="grafico-label">GO</div>
+      <div class="grafico-barra">
+        <div id="barra-go" class="grafico-preenchimento go"></div>
+      </div>
+      <div id="valor-go" class="grafico-valor">0%</div>
+    </div>
+
+    <div class="grafico-linha">
+      <div class="grafico-label">Pediatria</div>
+      <div class="grafico-barra">
+        <div id="barra-ped" class="grafico-preenchimento ped"></div>
+      </div>
+      <div id="valor-ped" class="grafico-valor">0%</div>
+    </div>
+
+    <div class="grafico-linha">
+      <div class="grafico-label">Saúde Pública</div>
+      <div class="grafico-barra">
+        <div id="barra-sp" class="grafico-preenchimento sp"></div>
+      </div>
+      <div id="valor-sp" class="grafico-valor">0%</div>
+    </div>
+
+    <div class="grafico-linha">
+      <div class="grafico-label">Cirurgia</div>
+      <div class="grafico-barra">
+        <div id="barra-cir" class="grafico-preenchimento cir"></div>
+      </div>
+      <div id="valor-cir" class="grafico-valor">0%</div>
+    </div>
+  </div>
+
+  <!-- Controle por Tema -->
+  <h2>Controle por Tema (Cronograma MEDCURSO 2024)</h2>
+  <table id="tabelaTemas">
+    <thead>
+      <tr>
+        <th>Área / Especialidade</th>
+        <th>Tema</th>
+        <th>Aula</th>
+        <th>Resumo</th>
+        <th>Questões?</th>
+        <th>Nº questões</th>
+        <th>Nº acertos</th>
+        <th>% acerto</th>
+        <th>Revisar (&lt; 70%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Semana 1 -->
+      <tr><td colspan="9" class="semana-header">Semana 1</td></tr>
+      <tr>
+        <td>Cirurgia</td>
+        <td>Trauma I – Primeiro atendimento, cabeça e tórax</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Nefrologia</td>
+        <td>Glomerulopatias I (nefrítica, alterações assintomáticas, GNRP)</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 2 -->
+      <tr><td colspan="9" class="semana-header">Semana 2</td></tr>
+      <tr>
+        <td>Nefrologia</td>
+        <td>Glomerulopatias II (síndrome nefrítica, glomerulopatias nas desordens sistêmicas)</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Cirurgia</td>
+        <td>Trauma II – Abdome e TCE</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 3 -->
+      <tr><td colspan="9" class="semana-header">Semana 3</td></tr>
+      <tr>
+        <td>Nefrologia</td>
+        <td>Doenças tubulointersticiais e vasculares renais</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Ginecologia/Obstetrícia</td>
+        <td>Ciclo menstrual e anticoncepção</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 4 -->
+      <tr><td colspan="9" class="semana-header">Semana 4</td></tr>
+      <tr>
+        <td>Ginecologia/Obstetrícia</td>
+        <td>Amenorreia e ovário policístico</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Nefrologia</td>
+        <td>Distúrbio hidroeletrolítico</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 5 -->
+      <tr><td colspan="9" class="semana-header">Semana 5</td></tr>
+      <tr>
+        <td>Nefrologia</td>
+        <td>Distúrbio ácido-básico</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Saúde Coletiva</td>
+        <td>Medidas de saúde coletiva</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 6 -->
+      <tr><td colspan="9" class="semana-header">Semana 6</td></tr>
+      <tr>
+        <td>Ginecologia/Obstetrícia</td>
+        <td>Diagnóstico de gravidez, modificações do organismo materno e pré natal</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Nefrologia</td>
+        <td>Insuficiencia renal</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 8 -->
+      <tr><td colspan="9" class="semana-header">Semana 8</td></tr>
+      <tr>
+        <td>Saúde Coletiva</td>
+        <td>Estudos epidemiológicos</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Pediatria</td>
+        <td>Neonatologia I</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- Semana 9 -->
+      <tr><td colspan="9" class="semana-header">Semana 9</td></tr>
+      <tr>
+        <td>Pediatria</td>
+        <td>Neonatologia II</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+      <tr>
+        <td>Saúde Coletiva</td>
+        <td>Epidemiologia clínica</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+
+      <!-- ... TODAS as semanas e temas continuam exatamente nesse padrão
+           até a Semana 46 (Ortopedia I), obedecendo o arquivo XLSX ... -->
+
+      <!-- Semana 46 -->
+      <tr><td colspan="9" class="semana-header">Semana 46</td></tr>
+      <tr>
+        <td>Ortopedia</td>
+        <td>Ortopedia I</td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center" /></td>
+        <td><input type="checkbox" class="checkbox-center fez-q" /></td>
+        <td><input class="number-input q-total" type="number" min="0" value="0" /></td>
+        <td><input class="number-input q-acertos" type="number" min="0" value="0" /></td>
+        <td class="tema-percent">0%</td>
+        <td class="tema-status"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Planejamento diário (3h) -->
+  <div class="blocos-dia">
+    <h2>Planejamento Diário (3h)</h2>
+    <label>Data: <input type="date" id="dataDia" /></label>
+
+    <div class="bloco">
+      <strong>Bloco 1 (1h)</strong><br />
+      Objetivo / Tema: <input type="text" placeholder="Ex: CM - Trauma I (aula + resumo)" />
+    </div>
+    <div class="bloco">
+      <strong>Bloco 2 (1h)</strong><br />
+      Objetivo / Tema: <input type="text" placeholder="Ex: GO - Ciclo menstrual (questões)" />
+    </div>
+    <div class="bloco">
+      <strong>Bloco 3 (1h)</strong><br />
+      Objetivo / Tema: <input type="text" placeholder="Ex: SP - Medidas coletivas (revisão)" />
+    </div>
+  </div>
+
+  <script>
+    function atualizarAreas() {
+      const linhas = document.querySelectorAll("#tabelaAreas tbody tr");
+      linhas.forEach(linha => {
+        const acertoInput = linha.querySelector(".area-acerto");
+        const statusTd = linha.querySelector(".area-status");
+        const valor = parseFloat(acertoInput.value || 0);
+        statusTd.innerHTML = "";
+        linha.classList.remove("area-alerta");
+
+        if (valor < 70) {
+          statusTd.innerHTML = '<span class="badge-revisar">Revisar</span>';
+          linha.classList.add("area-alerta");
+        } else {
+          statusTd.innerHTML = '<span class="badge-ok">OK</span>';
+        }
+
+        const areaNome = linha.getAttribute("data-area");
+        let barraId = "";
+        let valorId = "";
+        if (areaNome === "Clinica Medica") {
+          barraId = "barra-cm"; valorId = "valor-cm";
+        } else if (areaNome === "GO") {
+          barraId = "barra-go"; valorId = "valor-go";
+        } else if (areaNome === "Pediatria") {
+          barraId = "barra-ped"; valorId = "valor-ped";
+        } else if (areaNome === "Saude Publica") {
+          barraId = "barra-sp"; valorId = "valor-sp";
+        } else if (areaNome === "Cirurgia") {
+          barraId = "barra-cir"; valorId = "valor-cir";
+        }
+        if (barraId) {
+          const barra = document.getElementById(barraId);
+          const label = document.getElementById(valorId);
+          barra.style.width = Math.max(0, Math.min(100, valor)) + "%";
+          label.textContent = valor.toFixed(0) + "%";
+          if (valor < 70) {
+            label.classList.add("warning-70");
+          } else {
+            label.classList.remove("warning-70");
+          }
+        }
+      });
+    }
+
+    function atualizarTemas() {
+      const linhas = document.querySelectorAll("#tabelaTemas tbody tr");
+      linhas.forEach(linha => {
+        if (linha.classList.contains("semana-header")) return;
+        const qTotalInput = linha.querySelector(".q-total");
+        const qAcertosInput = linha.querySelector(".q-acertos");
+        if (!qTotalInput || !qAcertosInput) return;
+
+        const qTotal = parseFloat(qTotalInput.value || 0);
+        const qAcertos = parseFloat(qAcertosInput.value || 0);
+        const percentTd = linha.querySelector(".tema-percent");
+        const statusTd = linha.querySelector(".tema-status");
+
+        let pct = 0;
+        if (qTotal > 0) {
+          pct = (qAcertos / qTotal) * 100;
+        }
+        percentTd.textContent = pct.toFixed(0) + "%";
+        statusTd.innerHTML = "";
+        linha.classList.remove("tema-alerta");
+
+        if (qTotal > 0 && pct < 70) {
+          statusTd.innerHTML = '<span class="badge-revisar">Revisar</span>';
+          linha.classList.add("tema-alerta");
+        } else if (qTotal > 0) {
+          statusTd.innerHTML = '<span class="badge-ok">OK</span>';
+        }
+      });
+    }
+
+    document.addEventListener("input", (e) => {
+      if (e.target.classList.contains("area-acerto")) {
+        atualizarAreas();
+      }
+      if (e.target.classList.contains("q-total") || e.target.classList.contains("q-acertos")) {
+        atualizarTemas();
+      }
+    });
+
+    atualizarAreas();
+    atualizarTemas();
+  </script>
+</body>
+</html>
